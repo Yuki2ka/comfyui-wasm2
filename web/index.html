@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>comfyui-wasm2 — WAM 2 chain host</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      background: #14161a; color: #e8eaed;
+      max-width: 720px; margin: 2rem auto; padding: 0 1rem;
+    }
+    h1 { font-size: 1.35rem; }
+    h1 small { color: #9aa0a6; font-weight: normal; }
+    .card {
+      background: #1d2025; border: 1px solid #2c313a;
+      border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0;
+    }
+    button {
+      background: #2f6feb; color: white; border: 0; border-radius: 8px;
+      padding: 0.55rem 1.1rem; font-size: 0.95rem; cursor: pointer; margin-right: 0.5rem;
+    }
+    button:disabled { background: #3a3f47; color: #8b919a; cursor: default; }
+    button.stop { background: #7a2f2f; }
+    input[type="text"] {
+      background: #14161a; color: #e8eaed; border: 1px solid #2c313a;
+      border-radius: 6px; padding: 0.45rem 0.6rem; width: 16rem;
+    }
+    ol#stages { padding-left: 1.25rem; }
+    ol#stages li { margin: 0.35rem 0; }
+    .params { color: #9aa0a6; font-family: ui-monospace, monospace; font-size: 0.82rem; }
+    .tag {
+      display: inline-block; font-size: 0.72rem; padding: 0.1rem 0.5rem;
+      border-radius: 99px; background: #2c313a; color: #b7bdc6; margin-left: 0.4rem;
+    }
+    .tag.wam { background: #233a5e; color: #9dc0ff; }
+    .tag.warn { background: #4a3a1a; color: #ffd280; }
+    pre#log {
+      background: #101215; border-radius: 8px; padding: 0.75rem;
+      font-size: 0.8rem; max-height: 12rem; overflow: auto; white-space: pre-wrap;
+    }
+    .hint { color: #9aa0a6; font-size: 0.88rem; line-height: 1.5; }
+    code { background: #101215; padding: 0.1rem 0.35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>comfyui-wasm2 <small>— WAM 2 chain host</small></h1>
+  <p class="hint">
+    Plays a <code>*.chain.json</code> manifest exported by the ComfyUI <b>Output</b> node:
+    built-in stages run on Web Audio primitives, <code>wam2</code> stages load the real
+    WAM 2 plugins from <code>models/wam2/</code>.
+  </p>
+
+  <div class="card">
+    <p>
+      <label>chain.json <input type="file" id="chainFile" accept=".json,application/json" /></label>
+    </p>
+    <p>
+      <label>plugins base URL <input type="text" id="pluginBase" value="../" /></label>
+      <span class="hint">relative to this page (default <code>../</code> = repository root)</span>
+    </p>
+    <p>
+      <button id="playBtn" disabled>▶ Play</button>
+      <button id="stopBtn" class="stop" disabled>■ Stop</button>
+    </p>
+    <p class="hint">
+      Serve the repository over HTTP (e.g. <code>python3 -m http.server 8000</code> from the
+      repo root, then open <code>http://localhost:8000/web/</code>) — ES modules and WAM
+      plugins cannot load from <code>file://</code>.
+    </p>
+  </div>
+
+  <div class="card">
+    <b>Chain stages</b>
+    <ol id="stages"><li class="hint">no manifest loaded</li></ol>
+  </div>
+
+  <div class="card">
+    <b>Log</b>
+    <pre id="log"></pre>
+  </div>
+
+  <script type="module" src="./host.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Simple Gain",
+  "vendor": "comfyui-wasm2",
+  "version": "0.1.0",
+  "apiVersion": "2.0.0",
+  "description": "Stereo gain utility WAM. Demo plugin bundled with comfyui-wasm2.",
+  "isInstrument": false,
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "keywords": ["gain", "utility", "demo"]
+}
